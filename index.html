@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Padaria Pirpoul | Pindamonhangaba</title>
+<meta name="description" content="Padaria Pirpoul, Centro de Pindamonhangaba. Veja os pães, bolos e assados e peça pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Staatliches&family=Libre+Franklin:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+:root{--forno:#1d110b;--forno2:#2b1a11;--farinha:#f6efe2;--trigo:#e2a444;--tomate:#b32d20;--tomate-t:#a02519;--alu:#d3d6d8;--alu2:#9da2a6;--tinta:#2a1a12;--m:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{font-family:"Libre Franklin",system-ui,sans-serif;font-size:17px;line-height:1.55;color:var(--tinta);background:var(--forno);padding-bottom:0}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"Staatliches",Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 var(--m)}
+.sec{padding:72px 0}
+.rotulo{font-family:"Staatliches",sans-serif;font-size:1.05rem;letter-spacing:.14em;color:var(--tomate-t);margin-bottom:12px;display:block}
+.escuro .rotulo{color:var(--trigo)}
+.h2{font-size:clamp(2.4rem,8.5vw,4.4rem);margin-bottom:18px}
+/* borda de assadeira */
+.lip{height:18px;background:repeating-linear-gradient(90deg,#e9ebec 0,#aeb3b6 22px,#e9ebec 44px);border-top:2px solid #7b8083;border-bottom:3px solid #5d6164}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font-family:"Staatliches",sans-serif;font-size:1.25rem;letter-spacing:.08em;text-decoration:none;border:2px solid transparent;border-radius:3px;cursor:pointer}
+.btn.pri{background:var(--trigo);color:var(--forno)}
+.btn.sec2{border-color:var(--alu);color:var(--farinha)}
+/* topo */
+.topo{background:var(--forno);color:var(--farinha);position:relative}
+.topo .cena{position:relative}
+.topo .cena img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.topo .cena::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,var(--forno))}
+.topo .txt{padding:6px var(--m) 52px;position:relative}
+.topo h1{font-size:clamp(3.6rem,19vw,7rem);line-height:.92;margin-bottom:16px}
+.topo h1 em{font-style:normal;color:var(--trigo)}
+.topo p.lead{font-size:1.1rem;max-width:34ch;margin-bottom:26px;color:#eadfcc}
+.topo .bots{display:flex;flex-wrap:wrap;gap:12px}
+.carimbo{position:absolute;right:var(--m);top:-58px;width:112px;height:112px;transform:rotate(-12deg);z-index:2}
+.carimbo svg{width:100%;height:100%}
+@media(min-width:900px){
+ .topo{min-height:min(900px,100svh)}
+ .topo .cena{position:absolute;inset:0 0 0 28%}
+ .topo .cena img{height:100%;aspect-ratio:auto}
+ .topo .cena::after{inset:0;height:auto;background:linear-gradient(90deg,var(--forno) 0,rgba(29,17,11,.0) 38%)}
+ .topo .txt{max-width:1180px;margin:0 auto;padding:0 var(--m);min-height:min(900px,100svh);display:flex;flex-direction:column;justify-content:center;width:100%}
+ .topo .txt>*{max-width:560px}
+ .topo h1{font-size:8.2rem}
+ .carimbo{right:auto;left:min(460px,38vw);top:70px;width:140px;height:140px}
+}
+/* faixa */
+.faixa{background:linear-gradient(180deg,#e4e6e7,#b8bcbf);color:var(--tinta);padding:22px 0;border-bottom:3px solid #5d6164}
+.faixa .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;justify-content:center;text-align:center}
+.faixa b{font-family:"Staatliches",sans-serif;font-size:2.4rem;font-weight:400;line-height:1}
+.faixa span{font-weight:500}
+/* vitrine */
+.vit{background:var(--farinha)}
+.vit .intro{max-width:46ch;margin-bottom:34px}
+.trays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tray{min-width:0;background:linear-gradient(135deg,#eceeef,#a7acaf 50%,#e2e4e5);padding:7px;border-radius:6px;box-shadow:0 3px 0 #6c7073;display:flex;flex-direction:column}
+.tray .pic{aspect-ratio:4/5;overflow:hidden;border-radius:3px}
+.tray .pic img{width:100%;height:100%;object-fit:cover}
+.tb{background:var(--forno);color:var(--farinha);padding:14px 14px 16px;margin-top:7px;border-radius:3px;flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tb .num{font-family:"Staatliches",sans-serif;color:var(--trigo);letter-spacing:.14em}
+.tb h3{font-size:1.7rem}
+.tb p{font-size:.93rem;color:#e6dbc8;flex:1}
+.tb .pedir{margin-top:8px;display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--trigo);color:var(--forno);font-family:"Staatliches",sans-serif;letter-spacing:.07em;font-size:1.1rem;text-decoration:none;border-radius:3px;text-align:center;padding:0 8px}
+@media(min-width:760px){.trays{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}}
+/* casa */
+.casa{background:var(--forno);color:var(--farinha)}
+.casa .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+.casa .pic img{width:100%;aspect-ratio:4/3;object-fit:cover;border:7px solid #b9bdc0;border-radius:6px}
+.casa p{margin-bottom:14px;max-width:46ch;color:#eadfcc}
+.casa .frase{font-family:"Staatliches",sans-serif;font-size:clamp(1.9rem,6.5vw,2.9rem);line-height:1.05;color:var(--farinha);margin:22px 0 0;max-width:20ch}
+@media(min-width:900px){.casa .grid{grid-template-columns:1.1fr 1fr;align-items:center;gap:56px}}
+/* galeria */
+.gal{background:var(--alu);color:var(--tinta)}
+.mos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mos figure{overflow:hidden;border-radius:4px;aspect-ratio:1/1;background:#999;min-width:0}
+.mos figure.l{grid-column:span 2;aspect-ratio:16/9}
+.mos img{width:100%;height:100%;object-fit:cover}
+.mos .z1 img{transform:scale(1.9);transform-origin:20% 30%}
+.mos .z2 img{transform:scale(1.7);transform-origin:70% 60%}
+.mos .z3 img{transform:scale(1.6);transform-origin:30% 75%}
+@media(min-width:760px){.mos{grid-template-columns:repeat(4,minmax(0,1fr))}.mos figure.l{grid-column:span 2;aspect-ratio:2/1}}
+/* depoimentos */
+.dep{background:var(--tomate);color:var(--farinha)}
+.dep .rotulo{color:#ffe4a8}
+.cit{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.cit blockquote{border-top:3px solid var(--farinha);padding-top:14px;font-size:1.12rem;line-height:1.5}
+.cit cite{display:block;margin-top:10px;font-style:normal;font-family:"Staatliches",sans-serif;letter-spacing:.1em;font-size:1.05rem;color:#ffe4a8}
+@media(min-width:900px){.cit{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}}
+/* pedido */
+.ped{background:var(--farinha)}
+.ped .caixa{background:linear-gradient(135deg,#eceeef,#a7acaf 50%,#e2e4e5);padding:8px;border-radius:6px;box-shadow:0 3px 0 #6c7073;max-width:720px}
+.ped form{background:var(--forno);color:var(--farinha);padding:24px 20px;border-radius:3px}
+.ped fieldset{border:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.ped legend{font-family:"Staatliches",sans-serif;font-size:1.5rem;margin-bottom:12px;letter-spacing:.04em}
+.ped fieldset label{display:flex;align-items:center;padding:0 14px;border:2px solid #6b5a4c;border-radius:3px;font-weight:500}
+.ped label:has(:checked){background:var(--trigo);color:var(--forno);border-color:var(--trigo)}
+.ped label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.ped .det{display:block;margin-bottom:8px;font-weight:500}
+.ped input[type=text]{padding:0 14px;border:2px solid #6b5a4c;background:#f6efe2;color:var(--tinta);border-radius:3px;font-family:inherit}
+.ped [data-msg]{margin:16px 0;padding:14px;border-left:4px solid var(--trigo);background:var(--forno2);color:#eadfcc;font-size:.97rem}
+.ped [data-envia]{width:100%}
+/* duvidas */
+.duv{background:var(--farinha);padding-top:0}
+.duv details{border-top:2px solid var(--tinta)}
+.duv details:last-of-type{border-bottom:2px solid var(--tinta)}
+.duv summary{font-family:"Staatliches",sans-serif;font-size:1.5rem;letter-spacing:.03em;padding:10px 0}
+.duv details p{padding:0 0 18px;max-width:56ch}
+.duv .wrap{max-width:820px}
+/* horario */
+.hor{background:var(--forno);color:var(--farinha)}
+.hor .g{display:grid;gap:34px;grid-template-columns:minmax(0,1fr)}
+.hor .quad{background:linear-gradient(135deg,#eceeef,#a7acaf 50%,#e2e4e5);padding:8px;border-radius:6px;color:var(--tinta)}
+.hor .quad div{background:var(--farinha);padding:22px;border-radius:3px}
+.hor .quad b{font-family:"Staatliches",sans-serif;font-weight:400;font-size:2.6rem;line-height:1;display:block;color:var(--tomate-t)}
+.hor ul{list-style:none;margin-top:10px}
+.hor li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #4a372b}
+.hor address{font-style:normal;margin:6px 0 20px;font-size:1.12rem}
+@media(min-width:900px){.hor .g{grid-template-columns:1fr 1fr;gap:60px}}
+footer{background:#120a06;color:#cdbfa9;padding:26px 0 120px;font-size:.9rem;text-align:center}
+/* botão fixo */
+.fixo{position:fixed;left:14px;right:14px;bottom:14px;z-index:20;transform:translateY(170%);transition:transform 260ms cubic-bezier(.23,1,.32,1)}
+.fixo.on{transform:none}
+.fixo .btn{width:100%;background:var(--trigo);color:var(--forno);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+@media(min-width:900px){.fixo{display:none}footer{padding-bottom:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fixo{transition:none}}
+</style>
+</head>
+<body>
+<header class="topo">
+ <div class="cena"><img src="img/hero.jpg" alt="Pão rústico em gomos e pãezinhos de casca dourada em bandejas de alumínio" width="1600" height="900" data-abre="0"></div>
+ <div class="txt">
+  <div class="carimbo" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="c" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><circle cx="60" cy="60" r="55" fill="none" stroke="#e2a444" stroke-width="3"/><circle cx="60" cy="60" r="30" fill="none" stroke="#e2a444" stroke-width="1.5"/><text font-family="Staatliches" font-size="13" letter-spacing="3" fill="#e2a444"><textPath href="#c">PADARIA PIRPOUL · PINDA · CENTRO ·</textPath></text><text x="60" y="68" text-anchor="middle" font-family="Staatliches" font-size="24" fill="#e2a444">PP</text></svg></div>
+  <h1 data-abre="1">Padaria<br><em>Pirpoul</em></h1>
+  <p class="lead" data-abre="2">Pão, bolo, pizza e assado de bandeja no Centro de Pindamonhangaba. Escolha e peça pelo WhatsApp.</p>
+  <div class="bots" data-cta-topo data-abre="3"><a data-btn class="btn pri" href="https://wa.me/5512992469135?text=Oi%2C%20Padaria%20Pirpoul%21%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp</a><a data-btn class="btn sec2" href="#vitrine">Ver a vitrine</a></div>
+ </div>
+</header>
+<div class="lip"></div>
+<div class="faixa"><div class="wrap"><b>4,4</b><span>nota no Google</span><span>313 avaliações</span><span>aberta todos os dias, das 7h às 22h</span></div></div>
+
+<section class="sec vit" id="vitrine"><div class="wrap">
+ <span class="rotulo">A VITRINE</span>
+ <h2 class="h2">Da bandeja para o seu pedido</h2>
+ <p class="intro">Toque em pedir no que você quer. A mensagem já vai pronta para o WhatsApp da padaria, e lá vocês combinam valor e retirada.</p>
+ <div class="trays"><article class="tray" data-entra="foto"><div class="pic"><img src="img/f0.jpg" alt="Pão rústico" width="900" height="1100" loading="lazy"></div><div class="tb"><span class="num">01</span><h3>Pão rústico</h3><p>Pão grande em gomos, de casca dourada e polvilhado de farinha.</p><a data-btn class="pedir" href="https://wa.me/5512992469135?text=Oi%2C%20Padaria%20Pirpoul%21%20Vim%20pelo%20site%20e%20quero%20pedir%20o%20p%C3%A3o%20r%C3%BAstico.%20Tem%20hoje%20e%20qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir no WhatsApp</a></div></article><article class="tray" data-entra="foto"><div class="pic"><img src="img/f1.jpg" alt="Pãezinhos de bandeja" width="900" height="1100" loading="lazy"></div><div class="tb"><span class="num">02</span><h3>Pãezinhos de bandeja</h3><p>Pãezinhos de casca dourada e granulada, enfileirados na bandeja de alumínio.</p><a data-btn class="pedir" href="https://wa.me/5512992469135?text=Oi%2C%20Padaria%20Pirpoul%21%20Vim%20pelo%20site%20e%20quero%20pedir%20os%20p%C3%A3ezinhos%20da%20bandeja.%20Tem%20hoje%20e%20qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir no WhatsApp</a></div></article><article class="tray" data-entra="foto"><div class="pic"><img src="img/f2.jpg" alt="Bolo de furo" width="900" height="1100" loading="lazy"></div><div class="tb"><span class="num">03</span><h3>Bolo de furo</h3><p>Bolos de furo na embalagem redonda e transparente.</p><a data-btn class="pedir" href="https://wa.me/5512992469135?text=Oi%2C%20Padaria%20Pirpoul%21%20Vim%20pelo%20site%20e%20quero%20pedir%20um%20bolo%20de%20furo.%20Quais%20tem%20hoje%20e%20qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir no WhatsApp</a></div></article><article class="tray" data-entra="foto"><div class="pic"><img src="img/f3.jpg" alt="Pizza de assadeira" width="900" height="1100" loading="lazy"></div><div class="tb"><span class="num">04</span><h3>Pizza de assadeira</h3><p>Pizza de assadeira com tomate, azeitona e rodelas de pimentão.</p><a data-btn class="pedir" href="https://wa.me/5512992469135?text=Oi%2C%20Padaria%20Pirpoul%21%20Vim%20pelo%20site%20e%20quero%20pedir%20a%20pizza%20de%20assadeira.%20Tem%20hoje%20e%20qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir no WhatsApp</a></div></article><article class="tray" data-entra="foto"><div class="pic"><img src="img/f4.jpg" alt="Pão de queijo" width="900" height="1100" loading="lazy"></div><div class="tb"><span class="num">05</span><h3>Pão de queijo</h3><p>Pães de queijo claros e redondos, empilhados na bandeja.</p><a data-btn class="pedir" href="https://wa.me/5512992469135?text=Oi%2C%20Padaria%20Pirpoul%21%20Vim%20pelo%20site%20e%20quero%20pedir%20p%C3%A3o%20de%20queijo.%20Tem%20hoje%20e%20qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir no WhatsApp</a></div></article><article class="tray" data-entra="foto"><div class="pic"><img src="img/f5.jpg" alt="Assados abertos" width="900" height="1100" loading="lazy"></div><div class="tb"><span class="num">06</span><h3>Assados abertos</h3><p>Assados dourados, abertos em cima, em fila na bandeja.</p><a data-btn class="pedir" href="https://wa.me/5512992469135?text=Oi%2C%20Padaria%20Pirpoul%21%20Vim%20pelo%20site%20e%20quero%20pedir%20os%20assados%20da%20bandeja.%20Quais%20tem%20hoje%20e%20qual%20o%20valor%3F" target="_blank" rel="noopener">Pedir no WhatsApp</a></div></article></div>
+</div></section>
+
+<section class="sec casa escuro"><div class="wrap"><div class="grid">
+ <div data-entra="foto"><div class="pic"><img src="img/paes.jpg" alt="Pães de queijo e assados em bandejas de alumínio atrás do balcão de vidro" width="1600" height="900" loading="lazy"></div></div>
+ <div>
+  <span class="rotulo">A CASA</span>
+  <h2 class="h2">Padaria de bairro, balcão cheio</h2>
+  <p>Fica na Av. Dr. Jorge Tibiriçá, 120, no Centro de Pindamonhangaba. Pão em gomos, pãezinhos, bolos e assados chegam em bandejas de alumínio e em embalagens redondas.</p>
+  <p>É chegar, olhar o balcão e escolher. Ou escolher daqui e pedir antes.</p>
+  <p class="frase" data-palavras>Um pão de sal de receita antiga, segundo quem já provou.</p>
+ </div>
+</div></div></section>
+<div class="lip"></div>
+
+<section class="sec gal"><div class="wrap">
+ <span class="rotulo" style="color:var(--tomate-t)">DE PERTINHO</span>
+ <h2 class="h2">Casca, farinha e bandeja</h2>
+ <div class="mos">
+  <figure class="l"><img src="img/hero.jpg" alt="Bandejas de pão no balcão" width="1600" height="900" loading="lazy"></figure>
+  <figure><img src="img/bolos.jpg" alt="Bolos de furo na embalagem transparente" width="900" height="1200" loading="lazy"></figure>
+  <figure><img src="img/pizza.jpg" alt="Pizza de assadeira com rodelas de pimentão" width="900" height="1200" loading="lazy"></figure>
+  <figure class="z1"><img src="img/f0.jpg" alt="Casca do pão rústico com farinha" width="900" height="1100" loading="lazy"></figure>
+  <figure class="z2"><img src="img/f4.jpg" alt="Pão de queijo de perto" width="900" height="1100" loading="lazy"></figure>
+  <figure class="z3"><img src="img/f5.jpg" alt="Assados dourados de perto" width="900" height="1100" loading="lazy"></figure>
+  <figure class="z1"><img src="img/f1.jpg" alt="Casca granulada dos pãezinhos" width="900" height="1100" loading="lazy"></figure>
+ </div>
+</div></section>
+
+<section class="sec dep"><div class="wrap">
+ <span class="rotulo">QUEM JÁ FOI</span>
+ <h2 class="h2">Quem deu 5 estrelas</h2>
+ <div class="cit">
+  <blockquote data-entra="sobe">“Pão de sal delicioso, receita original de mais de 50 anos, conforme informado no local...”<cite>Rosimere C., no Google</cite></blockquote>
+  <blockquote>“Amamos essa padaria! Ótimo atendimento, um lanche delicioso, feito com muito carinho e pães doces que lembraram a nossa infância, foi essa a impressão que meu marido e eu tivemos...logo voltaremos lá, quando estivermos passeando pela região!”<cite>Fatima M., no Google</cite></blockquote>
+  <blockquote data-entra="sobe">“Bastante variedades de pães e doces, essa padaria é um ícone da nossa cidade, desde criança me lembro de ir nessa padaria com meus pais. Espero que se mantenha assim como sempre foi, muito boa e servindo bem.”<cite>ledsxx S., no Google</cite></blockquote>
+ </div>
+</div></section>
+
+<section class="sec ped" id="pedido"><div class="wrap">
+ <span class="rotulo">MONTE O PEDIDO</span>
+ <h2 class="h2">Marque e envie</h2>
+ <p style="max-width:46ch;margin-bottom:26px">Marque o que você quer. A mensagem se escreve sozinha e abre no WhatsApp da padaria.</p>
+ <div class="caixa"><form data-pedido="5512992469135" data-oi="Oi, Padaria Pirpoul! Vim pelo site e quero" data-verbo="pedir" data-vazio="fazer um pedido" data-fim="O que tem hoje e qual o valor?">
+  <fieldset><legend>O que vai hoje?</legend>
+   <label><input type="checkbox" value="pão rústico">Pão rústico</label>
+   <label><input type="checkbox" value="pãezinhos de bandeja">Pãezinhos</label>
+   <label><input type="checkbox" value="bolo de furo">Bolo de furo</label>
+   <label><input type="checkbox" value="pizza de assadeira">Pizza de assadeira</label>
+   <label><input type="checkbox" value="pão de queijo">Pão de queijo</label>
+   <label><input type="checkbox" value="assados">Assados</label>
+  </fieldset>
+  <label class="det" for="det">Algum detalhe? (opcional)</label><input id="det" type="text" maxlength="160" placeholder="Para quando, para quantas pessoas">
+  <p data-msg aria-live="polite">Oi, Padaria Pirpoul! Vim pelo site e quero fazer um pedido.</p>
+  <a data-btn data-envia class="btn pri" href="https://wa.me/5512992469135" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+ </form></div>
+</div></section>
+
+<section class="sec duv"><div class="wrap">
+ <span class="rotulo">DÚVIDAS</span>
+ <h2 class="h2" style="margin-bottom:26px">Antes de pedir</h2>
+ <details><summary>Como faço o pedido?</summary><p>Marque os itens em "Monte o pedido" ou toque em pedir em qualquer item da vitrine. A mensagem abre pronta no WhatsApp da padaria.</p></details>
+ <details><summary>Quanto custa?</summary><p>Pergunte no WhatsApp. Os valores são passados na conversa.</p></details>
+ <details><summary>Tem entrega?</summary><p>Pergunte no WhatsApp.</p></details>
+ <details><summary>Que horas vocês abrem?</summary><p>Todos os dias, das 7h às 22h.</p></details>
+ <details><summary>Dá para ir até aí?</summary><p>Dá. A padaria fica na Av. Dr. Jorge Tibiriçá, 120, no Centro de Pindamonhangaba.</p></details>
+ <details><summary>O que tem hoje no balcão?</summary><p>Pergunte no WhatsApp. A vitrine muda, e a padaria responde o que tem na hora.</p></details>
+</div></section>
+
+<section class="sec hor escuro" id="onde"><div class="wrap"><div class="g">
+ <div>
+  <span class="rotulo">ONDE E QUANDO</span>
+  <h2 class="h2">Venha ou peça</h2>
+  <address>Av. Dr. Jorge Tibiriçá, 120<br>Centro, Pindamonhangaba - SP<br>CEP 12400-480</address>
+  <div style="display:flex;flex-wrap:wrap;gap:12px"><a data-btn class="btn pri" href="https://wa.me/5512992469135?text=Oi%2C%20Padaria%20Pirpoul%21%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp</a><a data-btn class="btn sec2" href="https://maps.google.com/?cid=6123450463956231152" target="_blank" rel="noopener">Abrir no mapa</a></div>
+ </div>
+ <div class="quad"><div><b>07h às 22h</b>
+  <ul>
+   <li><span>Segunda a sexta</span><span>07:00 – 22:00</span></li>
+   <li><span>Sábado</span><span>07:00 – 22:00</span></li>
+   <li><span>Domingo</span><span>07:00 – 22:00</span></li>
+  </ul></div></div>
+</div></div></section>
+<footer>Padaria Pirpoul · Pindamonhangaba</footer>
+<div class="fixo" id="fixo"><a data-btn class="btn" href="https://wa.me/5512992469135?text=Oi%2C%20Padaria%20Pirpoul%21%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp</a></div>
+<script>
+(function(){var f=document.getElementById('fixo');function s(){f.classList.toggle('on',scrollY>innerHeight*.9)}addEventListener('scroll',s,{passive:true});s()})();
+</script>
+<script src="kit.js" defer></script>
+</body>
+</html>
